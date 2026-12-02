@@ -37,9 +37,9 @@ With faster batches B would stay under 20 s, and even here it is clearly the fas
 
 ```python
 def start_query():
-    # wait 30 s for late records, they are late by up to 30 s, so none get lost
+    # I wait 30 s for late records, they are late by up to 30 s, so none get lost
     records = read_stream().withWatermark("event_time", "30 seconds")
-    # update: a row as soon as a user has 3 crashes, then again every time the count changes
+    # update mode: I write a row as soon as a user has 3 crashes, then again every time the count changes
     return write_alerts(crash_report(records), mode="update")
 ```
 
